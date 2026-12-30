@@ -1,0 +1,173 @@
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Sofia Sans Condensed"; src: url(fonts/sofia-sans-condensed-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --achtergrond: #15171c; --vlak: #23262e; --tekst: #f5f6f8; --stil: #a9afbc;
+  --lijn: #343843; --blauw: #8db0ff; --geel: #ffcb2e; --groen: #6fd79c; --rood: #ff9c8f;
+}
+html { -webkit-text-size-adjust: 100%; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--achtergrond); color: var(--tekst); font: 16px/1.4 "Instrument Sans", system-ui, sans-serif; overflow-wrap: anywhere; }
+#app { min-height: 100dvh; display: flex; flex-direction: column; }
+header { background: var(--vlak); padding: calc(20px + env(safe-area-inset-top, 0px)) 20px 18px; }
+main { flex: 1; width: 100%; padding: 12px 20px 24px; }
+header > *, main, .onder > * { max-width: 520px; margin-inline: auto; }
+h1, h2, .groot { font-family: "Sofia Sans Condensed", "Arial Narrow", sans-serif; font-weight: 800; line-height: 1.05; margin: 0; }
+h1 { font-size: 38px; outline: 0; }
+h2 { font-size: 25px; }
+p { margin: 0; }
+.stil { color: var(--stil); font-size: 15px; }
+.goed { color: var(--groen); }
+.fout { color: var(--rood); }
+.rij { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:active { opacity: .75; }
+:focus-visible { outline: 3px solid var(--blauw); outline-offset: 2px; }
+h1:focus-visible { outline: 0; }
+.link { color: var(--blauw); font-weight: 600; min-height: 44px; padding: 0 4px; margin-right: -4px; flex: none; }
+.link:first-child:not(:last-child) { margin: 0 0 0 -4px; }
+.knop { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 8px 14px; border-radius: 14px; background: var(--vlak); font-weight: 600; }
+.knop.hoofd { min-height: 62px; background: var(--geel); color: #15171c; font-size: 20px; }
+.knop.weg { background: none; color: var(--rood); }
+.onder { position: sticky; bottom: 0; padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px)); background: var(--achtergrond); display: grid; gap: 8px; }
+.onder > * { width: 100%; }
+.balk { height: 6px; border-radius: 3px; background: #434856; margin-top: 12px; overflow: hidden; }
+.balk i { display: block; height: 100%; background: var(--geel); border-radius: 3px; }
+
+/* Lijst met oefeningen */
+.lijst { list-style: none; margin: 0; padding: 0; }
+.lijst button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 12px; text-align: left; padding: 11px 0; min-height: 60px; }
+.lijst li { border-bottom: 1px solid var(--lijn); }
+.lijst b, .lijst small { display: block; }
+.lijst b { font-weight: 600; }
+.lijst small { font-size: 15px; color: var(--stil); }
+.lijst .rechts { text-align: right; flex: none; max-width: 45%; }
+.lijst .goed { color: var(--groen); }
+.lijst .start { color: var(--blauw); }
+.lijst .loopt { background: #3b3418; width: calc(100% + 40px); margin-inline: -20px; padding-inline: 20px; }
+.superset .loopt { width: calc(100% + 24px); margin-inline: -12px; padding-inline: 12px; }
+.lijst + .stil { margin-top: 16px; }
+.lijst .loopt small { color: #d5cda8; }
+.lijst .superset { border: 1.5px solid var(--blauw); border-radius: 12px; padding: 8px 12px 0; margin: 12px 0; }
+.superset > p { color: var(--blauw); font-weight: 600; font-size: 15px; }
+.superset li:last-child { border: 0; }
+
+/* Rusttimer */
+.rust { position: sticky; top: 0; z-index: 1; background: #1c3a94; padding: calc(12px + env(safe-area-inset-top, 0px)) 20px 14px; }
+.rust > div { max-width: 520px; margin-inline: auto; }
+.rust .stand { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; }
+.rust .tijd { font: 800 56px/1 "Sofia Sans Condensed", "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums; }
+.rust.groot { font-size: 16px; margin: 0; font-family: inherit; line-height: 1.4; }
+.rust.groot .stand { flex-direction: column; gap: 0; }
+.rust.groot .tijd { font-size: 104px; }
+.rust .balk { background: #4564c4; margin: 8px auto 12px; }
+.rust .knoppen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rust button { min-height: 48px; border-radius: 12px; background: #3454b8; font-weight: 600; }
+.rust :focus-visible { outline-color: #fff; }
+.rust.voorbij { background: var(--geel); color: #15171c; }
+.rust.voorbij .balk, .rust.voorbij .knoppen button:first-child { visibility: hidden; }
+.rust.voorbij button { background: #15171c; color: var(--tekst); }
+.rust + header { padding-top: 16px; }
+
+/* Oefening */
+.melding { background: #173b29; color: #a5ecc4; border-radius: 8px; padding: 9px 12px; font-size: 15px; font-weight: 500; margin-top: 10px; }
+.stapper { margin-top: 16px; }
+.stapper label { font-weight: 600; }
+.stapper > div { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; gap: 10px; margin-top: 6px; }
+.stapper button { height: 72px; border-radius: 16px; background: var(--vlak); font-size: 34px; }
+.stapper button:active { background: #3a3f4c; }
+.stapper span { display: block; text-align: center; margin-top: -4px; }
+.stapper input { width: 100%; height: 66px; text-align: center; background: none; border: 0; border-radius: 12px; color: inherit; font: 800 60px/1 "Sofia Sans Condensed", "Arial Narrow", sans-serif; }
+.stapper input::placeholder { color: #6b7284; }
+.sets { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.sets button { display: flex; width: 100%; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #4a5060; }
+.sets button[aria-pressed="true"] { border-color: var(--geel); }
+.sets em { font-style: normal; color: var(--blauw); font-weight: 600; }
+.notitie { border-block: 1px solid var(--lijn); margin-top: 20px; }
+
+/* Sessie kiezen */
+.week { display: grid; grid-template-columns: 74px repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--lijn); }
+.week button { min-height: 52px; border-radius: 10px; background: var(--vlak); font-weight: 600; line-height: 1.15; }
+.week small { display: block; font-size: 13px; font-weight: 500; color: var(--stil); }
+.week .gedaan small { color: var(--groen); }
+.week button[aria-pressed="true"] { outline: 2.5px solid var(--geel); }
+
+dialog { width: min(440px, calc(100vw - 32px)); border: 0; border-radius: 18px; background: var(--vlak); color: inherit; padding: 22px 20px 18px; }
+dialog::backdrop { background: rgb(0 0 0 / .65); }
+dialog p { margin: 10px 0 16px; }
+dialog .knop { background: #343843; margin-top: 8px; }
+dialog .knop.hoofd { background: var(--geel); }
+textarea { width: 100%; min-height: 92px; margin-top: 14px; padding: 12px; border: 1.5px solid #6b7284; border-radius: 12px; background: var(--achtergrond); color: inherit; font: inherit; }
+
+/* Menu */
+nav { position: sticky; bottom: 0; display: flex; background: var(--achtergrond); border-top: 1px solid var(--lijn); padding-bottom: env(safe-area-inset-bottom, 0px); }
+nav button { flex: 1 1 auto; overflow-wrap: normal; min-height: 60px; color: var(--stil); font-size: 15px; border-top: 3px solid transparent; }
+nav button[aria-current] { color: var(--geel); font-weight: 600; border-color: var(--geel); }
+.onder:has(+ nav) { bottom: calc(61px + env(safe-area-inset-bottom, 0px)); padding-bottom: 12px; }
+
+/* Training klaar en geschiedenis */
+header.feest { background: var(--geel); color: #15171c; padding-block: calc(32px + env(safe-area-inset-top, 0px)) 24px; }
+.feest h1 { font-size: 50px; }
+.feest p { margin-top: 8px; }
+.cijfers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 8px 0 20px; }
+.cijfers b { display: block; font: 800 52px/1 "Sofia Sans Condensed", "Arial Narrow", sans-serif; }
+main > h2:not(:first-child) { margin-top: 24px; }
+.regels { list-style: none; margin: 0; padding: 0; }
+.regels li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--lijn); }
+.regels b { font-weight: 600; white-space: nowrap; }
+
+/* Training bekijken, corrigeren en toevoegen */
+.velden { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 12px; margin: 12px 0 8px; }
+.velden label, .veld { display: block; font-size: 15px; color: var(--stil); }
+.velden input, .veld select, .set input { width: 100%; height: 50px; margin-top: 4px; padding: 0 10px; border: 1.5px solid #6b7284; border-radius: 10px; background: var(--achtergrond); color: var(--tekst); font: inherit; font-size: 16px; font-weight: 600; }
+.veld select { margin-bottom: 8px; }
+.blok { border: 0; border-top: 1px solid var(--lijn); margin: 16px 0 0; padding: 14px 0 0; }
+.blok legend { float: left; width: 100%; padding: 0; font-weight: 600; }
+.blok legend small { font-weight: 400; color: var(--stil); font-size: 15px; }
+.set { clear: both; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto minmax(0, 1fr) 36px; align-items: center; gap: 8px; padding-top: 8px; }
+.set.licht { grid-template-columns: 48px minmax(0, 1fr) 36px; }
+.set input { margin: 0; text-align: center; }
+[aria-invalid="true"] { border-color: var(--rood) !important; }
+
+.stapel { display: grid; gap: 10px; margin: 12px 0; }
+.uitleg { margin-top: 20px; }
+
+/* Voortgang */
+.weken { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-top: 14px; font-size: 13px; text-align: center; }
+.weken i { display: block; height: 13px; border-radius: 3px; margin-bottom: 4px; background: #434856; }
+.weken i.gedaan { background: var(--geel); }
+.top { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 12px; }
+.top .groot { font-size: 52px; }
+.top .goed { font-weight: 600; }
+.grafiek { display: block; width: 100%; touch-action: pan-y; }
+.grafiek text { fill: var(--stil); font-size: 13px; }
+.grafiek .raster { stroke: var(--lijn); }
+.grafiek .kruis { stroke: #6b7284; }
+.grafiek .lijn { fill: none; stroke: var(--blauw); stroke-width: 2.5; stroke-linejoin: round; }
+.grafiek .stip { fill: var(--blauw); stroke: var(--achtergrond); stroke-width: 2; }
+.grafiek .stip.nu { fill: var(--tekst); stroke: var(--blauw); stroke-width: 3; }
+.gekozen { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; padding: 10px 14px; margin-top: 8px; border-radius: 12px; background: var(--vlak); }
+.gekozen + h2, .stil + h2 { margin-top: 24px; }
+@media (max-width: 359px) { nav button { font-size: 13px; } }
+
+.hulp { margin-top: 12px; }
+.punten { margin: 8px 0 0; padding-left: 20px; }
+.punten li { margin-bottom: 8px; }
+
+.stappen { counter-reset: stap; list-style: none; margin: 8px 0; padding: 0; }
+.stappen li { counter-increment: stap; position: relative; padding: 14px 0 14px 46px; border-bottom: 1px solid var(--lijn); }
+.stappen li::before { content: counter(stap); position: absolute; left: 0; top: 14px; width: 32px; height: 32px; border-radius: 50%; background: var(--geel); color: #15171c; font-weight: 700; display: grid; place-items: center; }
+.stappen b, .stappen span { display: block; }
+
+/* Einde van de rust op toestellen die niet kunnen trillen */
+dialog.vol { width: 100vw; height: 100dvh; max-width: none; max-height: none; border-radius: 0; padding: 24px; background: var(--geel); color: #15171c; text-align: center; }
+dialog.vol[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.vol .groot { font-size: 76px; }
+dialog.vol .knop { max-width: 520px; margin-top: 24px; min-height: 62px; background: #15171c; color: var(--tekst); }
+
+/* iOS tekent datum en tijd anders */
+@supports (-webkit-touch-callout: none) { input[type="date"], input[type="time"] { -webkit-appearance: none; appearance: none; text-align: left; } }
+
+/* Testversie */
+.test body::after { content: "TEST"; position: fixed; top: env(safe-area-inset-top, 0px); left: 50%; transform: translateX(-50%); padding: 0 10px; border-radius: 0 0 8px 8px; background: #c3264a; color: #fff; font-size: 13px; font-weight: 700; line-height: 18px; pointer-events: none; z-index: 2; }
